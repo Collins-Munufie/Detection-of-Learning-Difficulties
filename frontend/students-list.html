@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Directory | LearnAssist AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        teacherPrimary: '#0F172A',
+                        teacherAccent: '#10B981',
+                        teacherWarning: '#F59E0B',
+                        teacherDanger: '#F43F5E',
+                        neutralBg: '#F1F5F9'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-neutralBg min-h-screen font-sans text-slate-800 flex flex-col">
+
+    <!-- HEADER -->
+    <header class="h-20 bg-white border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center gap-6">
+            <a href="dashboard-teacher.html" class="p-2 hover:bg-slate-50 rounded-xl transition-all">
+                <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </a>
+            <h1 class="text-xl font-black text-slate-900 leading-tight">Student Directory</h1>
+        </div>
+        
+        <div class="flex items-center gap-4 text-xs font-bold text-slate-400 uppercase tracking-widest">
+            <span>Total Enrolled: 124</span>
+            <div class="w-px h-4 bg-slate-200"></div>
+            <a href="dashboard-teacher.html" class="text-teacherAccent hover:text-emerald-600 transition-all">Back to Dashboard</a>
+        </div>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="p-8 lg:p-12 flex-grow">
+        <div class="max-w-7xl mx-auto space-y-8">
+            
+            <!-- CONTROLS: SEARCH & FILTERS -->
+            <div class="bg-white p-6 rounded-[2rem] border border-slate-200 shadow-sm flex flex-col lg:flex-row gap-6 items-center">
+                 <!-- Search -->
+                 <div class="relative w-full lg:max-w-md">
+                    <span class="absolute inset-y-0 left-4 flex items-center text-slate-400">
+                        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </span>
+                    <input type="text" placeholder="Search by name, ID, or grade..." class="w-full bg-slate-50 border-none rounded-2xl pl-12 pr-6 py-4 text-sm font-bold focus:ring-2 focus:ring-teacherAccent/20 transition-all outline-none">
+                 </div>
+
+                 <!-- Filters -->
+                 <div class="flex flex-wrap items-center gap-4 flex-grow">
+                    <select class="bg-slate-50 border-none rounded-2xl px-6 py-4 text-xs font-bold text-slate-600 focus:ring-2 focus:ring-teacherAccent/20 outline-none">
+                        <option>All Grades</option>
+                        <option>Grade 10</option>
+                        <option>Grade 11</option>
+                        <option>Grade 12</option>
+                    </select>
+                    <select class="bg-slate-50 border-none rounded-2xl px-6 py-4 text-xs font-bold text-slate-600 focus:ring-2 focus:ring-teacherAccent/20 outline-none">
+                        <option>Support Status: All</option>
+                        <option class="text-teacherDanger">High Support</option>
+                        <option class="text-teacherWarning">Moderate Support</option>
+                        <option class="text-teacherAccent">Low Support</option>
+                    </select>
+                    <select class="bg-slate-50 border-none rounded-2xl px-6 py-4 text-xs font-bold text-slate-600 focus:ring-2 focus:ring-teacherAccent/20 outline-none">
+                        <option>Sort by: Latest Assessment</option>
+                        <option>Name A-Z</option>
+                        <option>Completion %</option>
+                    </select>
+                 </div>
+
+                 <!-- Toggle View -->
+                 <div class="flex bg-slate-100 p-1 rounded-2xl shrink-0">
+                    <button class="px-6 py-3 bg-white text-slate-900 rounded-xl text-xs font-black shadow-sm flex items-center gap-2">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/></svg>
+                        Table
+                    </button>
+                    <button class="px-6 py-3 text-slate-400 rounded-xl text-xs font-black flex items-center gap-2 hover:text-slate-600 transition-all">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v16zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v16z"/></svg>
+                        Cards
+                    </button>
+                 </div>
+            </div>
+
+            <!-- STUDENT TABLE -->
+            <div class="bg-white rounded-[2.5rem] border border-slate-200 shadow-sm overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-50/50">
+                            <tr>
+                                <th class="px-10 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Student Name</th>
+                                <th class="px-10 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Class</th>
+                                <th class="px-10 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Last Assessment</th>
+                                <th class="px-10 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Support Status</th>
+                                <th class="px-10 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest">Performance</th>
+                                <th class="px-10 py-5 text-[10px] font-black text-slate-400 uppercase tracking-widest"></th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-50">
+                            <!-- Student Row 1 -->
+                            <tr class="hover:bg-slate-50 transition-all cursor-pointer group" onclick="window.location.href='student-detail.html'">
+                                <td class="px-10 py-6">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center font-bold text-sm">AO</div>
+                                        <div class="font-bold">
+                                            <p class="text-slate-900 group-hover:text-teacherAccent transition-colors">Alex Owens</p>
+                                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">#S-00124</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-10 py-6 text-sm font-bold text-slate-500">Grade 10-A</td>
+                                <td class="px-10 py-6 text-sm font-bold text-slate-500">Mar 27, 2026</td>
+                                <td class="px-10 py-6">
+                                    <span class="px-4 py-1.5 bg-emerald-50 text-teacherAccent rounded-full text-[10px] font-black uppercase border border-emerald-100">Low Support</span>
+                                </td>
+                                <td class="px-10 py-6">
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-grow bg-slate-100 h-1.5 rounded-full overflow-hidden w-24">
+                                            <div class="bg-teacherAccent h-full rounded-full" style="width: 82%"></div>
+                                        </div>
+                                        <span class="text-xs font-black text-slate-800">82%</span>
+                                    </div>
+                                </td>
+                                <td class="px-10 py-6 text-right">
+                                    <button class="text-slate-200 group-hover:text-teacherAccent transition-all"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+                                </td>
+                            </tr>
+                            <!-- Student Row 2 -->
+                            <tr class="hover:bg-slate-50 transition-all cursor-pointer group" onclick="window.location.href='student-detail.html'">
+                                <td class="px-10 py-6">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 bg-rose-100 text-rose-600 rounded-xl flex items-center justify-center font-bold text-sm">ES</div>
+                                        <div class="font-bold">
+                                            <p class="text-slate-900 group-hover:text-teacherAccent transition-colors">Ethan Smith</p>
+                                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">#S-00125</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-10 py-6 text-sm font-bold text-slate-500">Grade 10-A</td>
+                                <td class="px-10 py-6 text-sm font-bold text-slate-500">Mar 25, 2026</td>
+                                <td class="px-10 py-6">
+                                    <span class="px-4 py-1.5 bg-rose-50 text-teacherDanger rounded-full text-[10px] font-black uppercase border border-rose-100">High Support</span>
+                                </td>
+                                <td class="px-10 py-6">
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-grow bg-slate-100 h-1.5 rounded-full overflow-hidden w-24">
+                                            <div class="bg-teacherDanger h-full rounded-full" style="width: 44%"></div>
+                                        </div>
+                                        <span class="text-xs font-black text-slate-800">44%</span>
+                                    </div>
+                                </td>
+                                <td class="px-10 py-6 text-right">
+                                    <button class="text-slate-200 group-hover:text-teacherAccent transition-all"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+                                </td>
+                            </tr>
+                            <!-- Student Row 3 -->
+                            <tr class="hover:bg-slate-50 transition-all cursor-pointer group" onclick="window.location.href='student-detail.html'">
+                                <td class="px-10 py-6">
+                                    <div class="flex items-center gap-4">
+                                        <div class="w-10 h-10 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center font-bold text-sm">JW</div>
+                                        <div class="font-bold">
+                                            <p class="text-slate-900 group-hover:text-teacherAccent transition-colors">Jessica Wong</p>
+                                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest">#S-00126</p>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="px-10 py-6 text-sm font-bold text-slate-500">Grade 10-B</td>
+                                <td class="px-10 py-6 text-sm font-bold text-slate-500">Mar 24, 2026</td>
+                                <td class="px-10 py-6">
+                                    <span class="px-4 py-1.5 bg-amber-50 text-teacherWarning rounded-full text-[10px] font-black uppercase border border-amber-100">Moderate Support</span>
+                                </td>
+                                <td class="px-10 py-6">
+                                    <div class="flex items-center gap-2">
+                                        <div class="flex-grow bg-slate-100 h-1.5 rounded-full overflow-hidden w-24">
+                                            <div class="bg-teacherWarning h-full rounded-full" style="width: 58%"></div>
+                                        </div>
+                                        <span class="text-xs font-black text-slate-800">58%</span>
+                                    </div>
+                                </td>
+                                <td class="px-10 py-6 text-right">
+                                    <button class="text-slate-200 group-hover:text-teacherAccent transition-all"><svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg></button>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- PAGINATION -->
+                <div class="bg-slate-50/50 p-6 flex flex-col sm:flex-row items-center justify-between gap-4 border-t border-slate-100">
+                    <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Showing 3 of 124 students</p>
+                    <div class="flex items-center gap-2">
+                        <button class="w-10 h-10 flex items-center justify-center bg-white border border-slate-200 rounded-xl text-slate-400 hover:bg-slate-50 transition-all shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        </button>
+                        <button class="w-10 h-10 flex items-center justify-center bg-teacherAccent text-white rounded-xl font-bold text-xs shadow-lg shadow-teacherAccent/20">1</button>
+                        <button class="w-10 h-10 flex items-center justify-center bg-white border border-slate-200 rounded-xl text-slate-600 hover:bg-slate-50 transition-all shadow-sm font-bold text-xs">2</button>
+                        <button class="w-10 h-10 flex items-center justify-center bg-white border border-slate-200 rounded-xl text-slate-400 hover:bg-slate-50 transition-all shadow-sm">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+</body>
+</html>

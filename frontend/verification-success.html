@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Email Verified Successfully | LearnAssist AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#10B981', // emerald-500 for success branding
+                        primaryHover: '#059669',
+                        neutralBg: '#F8FAFC'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-neutralBg min-h-screen flex flex-col items-center justify-center p-4">
+    <!-- SUCCESS CARD -->
+    <div class="w-full max-w-md bg-white rounded-2xl shadow-sm border border-slate-200 p-12 text-center">
+        <div class="inline-flex items-center justify-center w-20 h-20 rounded-full bg-emerald-100 text-emerald-600 mb-8 p-6">
+            <svg fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        
+        <h1 class="text-3xl font-extrabold text-slate-900 mb-4">Email Verified!</h1>
+        <p class="text-slate-500 mb-10 leading-relaxed text-lg">Congratulations! Your account is now active and verified. You're all set to begin your learning journey.</p>
+        
+        <a href="onboarding.html" class="inline-block w-full bg-primary hover:bg-primaryHover text-white font-bold py-4 rounded-xl shadow-lg shadow-emerald-100 transition-all text-lg">
+            Complete Your Setup
+        </a>
+
+        <div class="mt-8">
+            <a href="index.html" class="text-sm font-semibold text-slate-400 hover:text-slate-600">Return to Homepage</a>
+        </div>
+    </div>
+</body>
+</html>

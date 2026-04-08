@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reading & Comprehension | LearnAssist AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#14B8A6', /* Teal primary for Reading */
+                        primaryHover: '#0D9488',
+                        neutralBg: '#F8FAFC'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .option-card { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .option-card:hover { transform: translateY(-2px); }
+        .option-card.selected { border-color: #14B8A6; background-color: #F0FDFA; }
+        
+        #question-area { transition: opacity 0.3s ease, transform 0.3s ease; }
+        .fade-out { opacity: 0; transform: translateX(-10px); }
+        .fade-in { opacity: 1; transform: translateX(0); }
+        
+        /* High Contrast Support */
+        .high-contrast { background-color: #000 !important; color: #FFF !important; }
+        .high-contrast aside, .high-contrast header, .high-contrast .bg-white { background-color: #111 !important; border-color: #333 !important; color: #FFF !important; }
+        .high-contrast .text-slate-500, .high-contrast .text-slate-400 { color: #BBB !important; }
+    </style>
+</head>
+<body id="main-body" class="bg-neutralBg min-h-screen font-sans text-slate-800 flex flex-col overflow-x-hidden transition-colors duration-300">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                 <div class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center font-bold text-xl shadow-lg shadow-teal-100">📖</div>
+                 <div>
+                    <h1 class="font-extrabold text-slate-900 leading-tight text-lg">Reading Comprehension</h1>
+                    <p class="text-[10px] text-slate-400 font-extrabold uppercase tracking-[0.2em]">Domain 3 Checklist</p>
+                 </div>
+            </div>
+
+            <!-- CONTROLS & TIMER -->
+            <div class="flex items-center gap-4">
+                <!-- ACCESSIBILITY BAR -->
+                <div class="flex items-center bg-slate-50 p-1.5 rounded-xl border border-slate-100 gap-1.5">
+                    <button onclick="changeFontSize(-2)" class="w-8 h-8 flex items-center justify-center text-xs font-bold hover:bg-white rounded-lg transition-all" title="Smaller Font">A-</button>
+                    <button onclick="changeFontSize(0)" class="w-8 h-8 flex items-center justify-center text-sm font-bold bg-white shadow-sm rounded-lg transition-all" title="Default Font">A</button>
+                    <button onclick="changeFontSize(2)" class="w-8 h-8 flex items-center justify-center text-base font-bold hover:bg-white rounded-lg transition-all" title="Larger Font">A+</button>
+                    <div class="w-px h-4 bg-slate-200 mx-1"></div>
+                    <button onclick="toggleHighContrast()" class="w-8 h-8 flex items-center justify-center hover:bg-white rounded-lg transition-all" title="High Contrast Toggle">
+                        <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clip-rule="evenodd"/></svg>
+                    </button>
+                </div>
+                <!-- TIMER -->
+                <div class="bg-slate-900 text-white px-4 py-2.5 rounded-xl flex items-center gap-2 border border-white/10 shadow-inner">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span id="timer" class="font-mono font-bold text-sm">25:00</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="flex-grow p-6 lg:p-12 overflow-y-auto">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-10">
+            
+            <!-- LEFT COLUMN: PASSAGE SECTION -->
+            <div class="space-y-6">
+                <div class="bg-white rounded-3xl border border-slate-200 p-8 lg:p-10 shadow-sm relative sticky top-28">
+                        <h3 class="text-xl font-extrabold text-slate-900 underline decoration-primary decoration-4 underline-offset-8">Read the Passage</h3>
+                        
+                        <!-- ADVANCED SPEECH CONTROLS -->
+                        <div class="flex flex-wrap items-center gap-3">
+                            <div class="flex items-center bg-slate-50 border border-slate-100 rounded-xl p-1 gap-1">
+                                <button id="play-btn" onclick="speakPassage()" class="w-10 h-10 flex items-center justify-center bg-white text-primary rounded-lg shadow-sm hover:bg-teal-50 transition-all" title="Play / Resume">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clip-rule="evenodd"/></svg>
+                                </button>
+                                <button id="stop-btn" onclick="stopSpeech()" class="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-rose-500 rounded-lg transition-all" title="Stop">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 7a1 1 0 00-1 1v4a1 1 0 001 1h4a1 1 0 001-1V8a1 1 0 00-1-1H8z" clip-rule="evenodd"/></svg>
+                                </button>
+                                <button onclick="restartSpeech()" class="w-10 h-10 flex items-center justify-center text-slate-400 hover:text-primary rounded-lg transition-all" title="Restart">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                                </button>
+                            </div>
+                            
+                            <!-- SPEECH RATE SELECTOR -->
+                            <div class="flex items-center gap-2 bg-slate-50 border border-slate-100 rounded-xl px-3 py-2">
+                                <span class="text-[10px] font-black text-slate-400 uppercase tracking-widest leading-none">Rate</span>
+                                <select id="speech-rate" class="bg-transparent text-xs font-bold text-primary outline-none cursor-pointer">
+                                    <option value="0.5">0.5x</option>
+                                    <option value="0.8">0.8x</option>
+                                    <option value="1.0" selected>1.0x</option>
+                                    <option value="1.5">1.5x</option>
+                                    <option value="2.0">2.0x</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="passage-container" class="prose prose-slate max-w-none space-y-4">
+                        <p id="main-passage" class="text-slate-700 leading-relaxed font-medium transition-all duration-300" style="font-size: 18px;">
+                            The ancient forest was a place of mystery and wonder. Towering oaks, hundreds of years old, stretched their gnarled branches toward the pale morning sky. Sunlight filtered through the dense emerald canopy, creating golden patterns on the mossy ground below. <br><br>
+                            Unlike modern parks, the forest remained untouched by human hands. Rare birds, with feathers the color of sapphires, sang melodies that echoed through the quiet groves. For young Elara, the forest wasn't just a collection of trees—it was a living, breathing history book of her ancestors.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: QUESTIONS SECTION -->
+            <div class="space-y-8">
+                <div class="flex-grow">
+                    <div class="flex justify-between text-[10px] font-bold text-slate-400 mb-2 uppercase tracking-widest">
+                        <span id="question-counter">Question 1 of 5</span>
+                        <div class="w-32 bg-slate-100 h-1 rounded-full overflow-hidden ml-4">
+                            <div id="progress-bar" class="h-full bg-primary" style="width: 20%;"></div>
+                        </div>
+                    </div>
+
+                    <div id="question-area" class="fade-in">
+                        <h2 id="question-text" class="text-2xl font-extrabold text-slate-800 mb-8 leading-tight">What was the primary reason Elara found the forest special?</h2>
+                        
+                        <div id="options-container" class="space-y-4">
+                           <!-- JS generated options -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- FOOTER NAVIGATION -->
+                <div class="flex items-center justify-between border-t border-slate-100 pt-8 mt-12 gap-4">
+                    <button id="prev-btn" onclick="prevQuestion()" disabled class="px-6 py-3 bg-white text-slate-400 border border-slate-100 rounded-2xl font-bold flex items-center transition-all disabled:opacity-50 hover:bg-slate-50">Previous</button>
+                    <button id="next-btn" onclick="nextQuestion()" disabled class="flex-grow py-4 bg-primary text-white rounded-2xl font-bold text-lg shadow-xl shadow-teal-100 transition-all hover:bg-primaryHover disabled:opacity-50">Next Question</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- COMPLETION OVERLAY -->
+    <div id="completion-overlay" class="hidden fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center p-8 text-center">
+        <div class="w-24 h-24 bg-teal-50 text-primary rounded-3xl flex items-center justify-center mb-8 shadow-sm">
+            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Reading Complete!</h2>
+        <p class="text-slate-500 text-lg max-w-md mb-12">Splendid! You've finished the reading comprehension section. We're now analyzing your understanding level.</p>
+        <div class="flex flex-col md:flex-row gap-4">
+             <a href="dashboard-student.html" class="bg-primary hover:bg-primaryHover text-white px-10 py-4 rounded-2xl font-bold text-lg shadow-xl transition-all">Go to Dashboard</a>
+             <button onclick="location.reload()" class="bg-white text-slate-500 border border-slate-200 px-10 py-4 rounded-2xl font-bold hover:bg-slate-50 transition-all">Restart Section</button>
+        </div>
+    </div>
+
+    <script>
+        const testData = {
+            passage: `The ancient forest was a place of mystery and wonder. Towering oaks, hundreds of years old, stretched their gnarled branches toward the pale morning sky. Sunlight filtered through the dense emerald canopy, creating golden patterns on the mossy ground below. Unlike modern parks, the forest remained untouched by human hands. Rare birds, with feathers the color of sapphires, sang melodies that echoed through the quiet groves. For young Elara, the forest wasn't just a collection of trees—it was a living, breathing history book of her ancestors.`,
+            questions: [
+                { id: 1, text: "What was the primary reason Elara found the forest special?", options: ["It was full of colorful flowers.", "It represented the history of her ancestors.", "It was a great place for playing hide and seek.", "It was the only park in her town."], answer: "It represented the history of her ancestors." },
+                { id: 2, text: "Which birds were mentioned in the story?", options: ["Birds with sapphire-colored feathers.", "Birds with emerald-colored feathers.", "Common sparrows.", "Owls that hooted at night."], answer: "Birds with sapphire-colored feathers." },
+                { id: 3, text: "How did the author describe the oaks in the forest?", options: ["Young and small.", "Towering and hundreds of years old.", "Burnt by a wildfire.", "Covered in silver flowers."], answer: "Towering and hundreds of years old." },
+                { id: 4, text: "What created the 'golden patterns' on the ground?", options: ["Falling autumn leaves.", "Sunlight filtering through the canopy.", "Magical golden moss.", "Flowers blooming in the grove."], answer: "Sunlight filtering through the canopy." },
+                { id: 5, text: "What does 'untouched by human hands' most likely mean?", options: ["The forest was poisonous.", "People weren't allowed to touch trees.", "The forest was kept in its natural state.", "Buildings were made of wood."], answer: "The forest was kept in its natural state." }
+            ]
+        };
+
+        let currentIdx = 0;
+        let userAnswers = new Array(testData.questions.length).fill(null);
+        let currentFontSize = 18;
+        let remainingTime = 1500; // 25 mins
+
+        document.addEventListener('DOMContentLoaded', () => {
+            renderQuestion();
+            startTimer();
+        });
+
+        function changeFontSize(val) {
+            if (val === 0) currentFontSize = 18;
+            else {
+                currentFontSize += val;
+                if (currentFontSize < 14) currentFontSize = 14;
+                if (currentFontSize > 32) currentFontSize = 32;
+            }
+            document.getElementById('main-passage').style.fontSize = currentFontSize + 'px';
+        }
+
+        function toggleHighContrast() {
+            document.body.classList.toggle('high-contrast');
+        }
+
+        let currentUtterance = null;
+
+        function stopSpeech() {
+            if ('speechSynthesis' in window) {
+                speechSynthesis.cancel();
+                document.getElementById('play-btn').classList.remove('bg-teal-100', 'animate-pulse');
+            }
+        }
+
+        function restartSpeech() {
+            stopSpeech();
+            speakPassage();
+        }
+
+        function speakPassage() {
+            if ('speechSynthesis' in window) {
+                // If already speaking, pause/resume could be complex, so we just restart with new settings
+                stopSpeech();
+                
+                const rate = parseFloat(document.getElementById('speech-rate').value);
+                const utterance = new SpeechSynthesisUtterance(testData.passage);
+                utterance.pitch = 1;
+                utterance.rate = rate;
+                
+                utterance.onstart = () => {
+                    document.getElementById('play-btn').classList.add('bg-teal-100', 'animate-pulse');
+                };
+                
+                utterance.onend = () => {
+                    document.getElementById('play-btn').classList.remove('bg-teal-100', 'animate-pulse');
+                };
+
+                speechSynthesis.speak(utterance);
+            } else {
+                alert("Sorry, your browser doesn't support reading aloud.");
+            }
+        }
+
+        function renderQuestion() {
+            const question = testData.questions[currentIdx];
+            const area = document.getElementById('question-area');
+            
+            area.classList.remove('fade-in');
+            area.classList.add('fade-out');
+
+            setTimeout(() => {
+                document.getElementById('question-text').innerText = question.text;
+                document.getElementById('question-counter').innerText = `Question ${currentIdx + 1} of ${testData.questions.length}`;
+                
+                const progressPercent = Math.round(((currentIdx + 1) / testData.questions.length) * 100);
+                document.getElementById('progress-bar').style.width = progressPercent + '%';
+
+                const container = document.getElementById('options-container');
+                container.innerHTML = '';
+                
+                question.options.forEach((opt) => {
+                    const btn = document.createElement('button');
+                    const isSelected = userAnswers[currentIdx] === opt;
+                    btn.className = `option-card text-left p-6 border-2 rounded-2xl flex items-center justify-between font-bold text-slate-700 bg-white hover:border-teal-200 transition-all w-full ${isSelected ? 'selected ring-2 ring-teal-500 border-teal-500 bg-teal-50' : 'border-slate-100 shadow-sm'}`;
+                    btn.innerHTML = `<span>${opt}</span><div class="w-5 h-5 rounded-full border-2 flex items-center justify-center ${isSelected ? 'bg-primary border-primary' : 'border-slate-100'}"><div class="w-1 h-1 bg-white rounded-full ${isSelected ? 'opacity-100' : 'opacity-0'}"></div></div>`;
+                    btn.onclick = () => { userAnswers[currentIdx] = opt; renderQuestion(); };
+                    container.appendChild(btn);
+                });
+
+                document.getElementById('prev-btn').disabled = (currentIdx === 0);
+                document.getElementById('next-btn').disabled = (userAnswers[currentIdx] === null);
+                document.getElementById('next-btn').innerText = (currentIdx === testData.questions.length - 1) ? "Finish Reading" : "Next Question";
+
+                area.classList.remove('fade-out');
+                area.classList.add('fade-in');
+            }, 300);
+        }
+
+        function nextQuestion() {
+            if (currentIdx < testData.questions.length - 1) { 
+                currentIdx++; 
+                renderQuestion(); 
+            }
+            else { 
+                // Reading -> Memory
+                window.location.href = "test-memory.html";
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) { currentIdx--; renderQuestion(); }
+        }
+
+        function startTimer() {
+            const interval = setInterval(() => {
+                remainingTime--;
+                const mins = Math.floor(remainingTime / 60);
+                const secs = remainingTime % 60;
+                document.getElementById('timer').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (remainingTime <= 0) { clearInterval(interval); nextQuestion(); }
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

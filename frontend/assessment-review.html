@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review & Submit Assessment | LearnAssist AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB',
+                        primaryHover: '#1D4ED8',
+                        accent: '#10B981',
+                        neutralBg: '#F8FAFC'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-neutralBg min-h-screen font-sans text-slate-800 flex flex-col overflow-x-hidden">
+
+    <!-- HEADER -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 px-8 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+             <div class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center font-bold text-xl shadow-lg">LA</div>
+             <h1 class="font-extrabold text-slate-900 text-lg">Review Your Responses</h1>
+        </div>
+        <button onclick="window.history.back()" class="text-sm font-bold text-slate-500 hover:text-primary transition-all flex items-center">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7 7-7"/></svg>
+            Return to Questions
+        </button>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="flex-grow py-12 px-6">
+        <div class="max-w-4xl mx-auto space-y-10">
+            
+            <!-- SUMMARY CARDS -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                 <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center font-bold text-xl">32</div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Answered</p>
+                        <p class="text-slate-800 font-extrabold">Full Completion</p>
+                    </div>
+                 </div>
+                 <div class="bg-white p-6 rounded-3xl border border-slate-100 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-2xl flex items-center justify-center font-bold text-xl">04</div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Flagged</p>
+                        <p class="text-slate-800 font-extrabold text-sm">Need review</p>
+                    </div>
+                 </div>
+                 <div class="bg-white p-6 rounded-3xl border-2 border-rose-100 shadow-sm flex items-center gap-4">
+                    <div class="w-12 h-12 bg-rose-50 text-rose-600 rounded-2xl flex items-center justify-center font-bold text-xl">02</div>
+                    <div>
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Unanswered</p>
+                        <p class="text-rose-600 font-extrabold text-sm underline cursor-pointer">Missing Data</p>
+                    </div>
+                 </div>
+            </div>
+
+            <!-- QUESTION GRID SECTION -->
+            <div class="bg-white rounded-[2rem] border border-slate-200 p-10 shadow-sm">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-10">
+                    <div>
+                        <h2 class="text-2xl font-extrabold text-slate-900 leading-tight">Question Portfolio</h2>
+                        <p class="text-slate-500 mt-1">Tap any number to jump back to that specific part.</p>
+                    </div>
+                    <div class="flex gap-4 text-[10px] font-bold uppercase tracking-widest text-slate-400">
+                        <div class="flex items-center gap-1.5"><div class="w-3 h-3 bg-blue-600 rounded-sm"></div> Answered</div>
+                        <div class="flex items-center gap-1.5"><div class="w-3 h-3 bg-amber-500 rounded-sm"></div> Flagged</div>
+                        <div class="flex items-center gap-1.5"><div class="w-3 h-3 bg-slate-200 rounded-sm"></div> Empty</div>
+                    </div>
+                </div>
+
+                <!-- DOMAIN TABS -->
+                <div class="grid grid-cols-1 gap-12">
+                     <!-- Domain: Mathematics -->
+                     <div class="space-y-4">
+                         <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                             <div class="w-2 h-2 rounded-full bg-blue-600"></div> Mathematics Module
+                         </h3>
+                         <div class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-3">
+                             <!-- Question Numbers -->
+                             <button class="w-10 h-10 bg-blue-600 text-white rounded-xl font-bold text-sm hover:scale-105 transition-all">1</button>
+                             <button class="w-10 h-10 bg-blue-600 text-white rounded-xl font-bold text-sm hover:scale-105 transition-all">2</button>
+                             <button class="w-10 h-10 bg-amber-500 text-white rounded-xl font-bold text-sm hover:scale-105 transition-all">3</button>
+                             <button class="w-10 h-10 bg-blue-600 text-white rounded-xl font-bold text-sm hover:scale-105 transition-all">4</button>
+                             <button class="w-10 h-10 bg-rose-600 text-white rounded-xl font-bold text-sm hover:scale-105 transition-all ring-2 ring-rose-100">5</button>
+                             <button class="w-10 h-10 bg-blue-600 text-white rounded-xl font-bold text-sm hover:scale-105 transition-all">6</button>
+                             <button class="w-10 h-10 bg-blue-600 text-white rounded-xl font-bold text-sm hover:scale-105 transition-all">7</button>
+                             <button class="w-10 h-10 bg-blue-600 text-white rounded-xl font-bold text-sm hover:scale-105 transition-all">8</button>
+                         </div>
+                     </div>
+
+                     <!-- Domain: Memory -->
+                     <div class="space-y-4 pt-6 border-t border-slate-50">
+                         <h3 class="font-bold text-slate-800 text-sm flex items-center gap-2">
+                             <div class="w-2 h-2 rounded-full bg-indigo-600"></div> Memory & Recall Module
+                         </h3>
+                         <div class="grid grid-cols-5 sm:grid-cols-8 md:grid-cols-10 gap-3">
+                             <button class="w-10 h-10 bg-blue-600 text-white rounded-xl font-bold text-sm">9</button>
+                             <button class="w-10 h-10 bg-blue-600 text-white rounded-xl font-bold text-sm">10</button>
+                             <button class="w-10 h-10 bg-blue-600 text-white rounded-xl font-bold text-sm">11</button>
+                             <button class="w-10 h-10 bg-amber-500 text-white rounded-xl font-bold text-sm">12</button>
+                         </div>
+                     </div>
+                </div>
+
+                <div class="mt-20 pt-10 border-t border-slate-100 flex flex-col items-center">
+                    <p class="text-sm text-slate-400 italic mb-6">"You've worked hard! One final check before we finish."</p>
+                    <button onclick="openModal()" class="w-full md:w-auto bg-primary hover:bg-primaryHover text-white px-16 py-4 rounded-2xl font-bold text-xl shadow-xl shadow-blue-100 transition-all">Final Submit Assessment</button>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- SUBMIT CONFIRMATION MODAL (HIDDEN) -->
+    <div id="submit-modal" class="hidden fixed inset-0 z-[100] bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-6">
+        <div id="modal-content" class="bg-white rounded-[2.5rem] w-full max-w-md p-10 text-center shadow-2xl transform scale-95 opacity-0 transition-all duration-300">
+            <div class="w-20 h-20 bg-blue-50 text-primary rounded-3xl flex items-center justify-center mx-auto mb-6">
+                <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            </div>
+            <h3 class="text-2xl font-extrabold text-slate-900 mb-2">Ready to submit?</h3>
+            <p class="text-slate-500 mb-8 leading-relaxed">Once you submit, your diagnostic path will be finalized and we'll start building your personalized library.</p>
+            
+            <!-- Warning for unanswered -->
+            <div class="bg-rose-50 p-4 rounded-xl border border-rose-100 flex items-center justify-center gap-2 mb-8 text-rose-600 text-sm font-bold">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/></svg>
+                Careful! You have 2 unanswered questions.
+            </div>
+
+            <div class="flex flex-col gap-3">
+                <button onclick="startSubmitAnimation()" class="w-full bg-primary hover:bg-primaryHover text-white font-bold py-4 rounded-2xl shadow-lg shadow-blue-100 transition-all">Yes, Submit Everything</button>
+                <button onclick="closeModal()" class="w-full bg-white text-slate-400 font-bold py-4 rounded-2xl hover:text-slate-600 transition-all">Go back to Review</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FINAL SUCCESS SCREEN (HIDDEN) -->
+    <div id="success-screen" class="hidden fixed inset-0 z-[200] bg-white flex flex-col items-center justify-center p-8 text-center animate-fade-in">
+        <div id="success-icon" class="w-24 h-24 bg-teal-50 text-accent rounded-[2rem] flex items-center justify-center mb-8 shadow-sm">
+            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Assessment Submitted!</h2>
+        
+        <div id="loading-insight" class="flex flex-col items-center">
+            <p class="text-slate-500 text-lg max-w-md mb-8 leading-relaxed">Amazing job! We've received your data. Our AI engine is now carefully analyzing your patterns to personalize your learning material...</p>
+            <div class="flex gap-2">
+                 <div class="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                 <div class="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                 <div class="w-2 h-2 bg-blue-600 rounded-full animate-bounce" style="animation-delay: 0.3s"></div>
+            </div>
+        </div>
+
+        <div id="final-cta" class="hidden animate-fade-in">
+            <p class="text-slate-800 font-bold mb-10 text-xl">🎉 Your Personalized Journey is Ready!</p>
+            <a href="dashboard-student.html" class="bg-primary hover:bg-primaryHover text-white px-12 py-4 rounded-2xl font-bold text-xl shadow-xl shadow-blue-100 transition-all">Explore My Personalized Dashboard</a>
+        </div>
+    </div>
+
+    <script>
+        function openModal() {
+            const modal = document.getElementById('submit-modal');
+            const content = document.getElementById('modal-content');
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+            }, 50);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('submit-modal');
+            const content = document.getElementById('modal-content');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 300);
+        }
+
+        function startSubmitAnimation() {
+            closeModal();
+            setTimeout(() => {
+                document.getElementById('success-screen').classList.remove('hidden');
+                
+                // Simulate "AI Analysis" loading
+                setTimeout(() => {
+                    document.getElementById('loading-insight').classList.add('hidden');
+                    document.getElementById('final-cta').classList.remove('hidden');
+                }, 3000);
+            }, 400);
+        }
+    </script>
+</body>
+</html>

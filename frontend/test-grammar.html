@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grammar & Syntax Diagnostic | LearnAssist AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#6366F1', /* Indigo primary to differentiate from blue Math */
+                        primaryHover: '#4F46E5',
+                        neutralBg: '#F8FAFC'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .option-card { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .option-card:hover { transform: translateY(-2px); }
+        .option-card.selected { border-color: #6366F1; background-color: #EEF2FF; }
+        
+        #question-area { transition: opacity 0.3s ease, transform 0.3s ease; }
+        .fade-out { opacity: 0; transform: translateX(-10px); }
+        .fade-in { opacity: 1; transform: translateX(0); }
+    </style>
+</head>
+<body class="bg-neutralBg min-h-screen font-sans text-slate-800 flex flex-col overflow-x-hidden">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                 <div class="w-10 h-10 bg-indigo-600 text-white rounded-xl flex items-center justify-center font-bold text-xl shadow-lg shadow-indigo-100">Abc</div>
+                 <div>
+                    <h1 class="font-extrabold text-slate-900 leading-tight text-lg">Grammar & Syntax</h1>
+                    <p class="text-[10px] text-slate-400 font-extrabold uppercase tracking-[0.2em]">Domain 2 Checklist</p>
+                 </div>
+            </div>
+
+            <div class="flex flex-grow max-w-lg items-center gap-6">
+                <div class="flex-grow">
+                    <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1.5 uppercase">
+                        <span id="question-counter">Question 1 of 8</span>
+                        <span id="progress-percent">12%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden border border-slate-100 shadow-inner">
+                        <div id="progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-500 ease-out" style="width: 12.5%;"></div>
+                    </div>
+                </div>
+                <div class="bg-slate-900 text-white px-4 py-2 rounded-xl flex items-center gap-2 border border-white/10 shrink-0">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span id="timer" class="font-mono font-bold text-sm text-indigo-100">19:59</span>
+                </div>
+            </div>
+
+            <button onclick="saveAndExit()" class="text-[10px] font-extrabold text-slate-400 hover:text-slate-600 uppercase tracking-widest px-4 py-2.5 border border-slate-100 rounded-xl hover:bg-white transition-all">Save Progress</button>
+        </div>
+    </header>
+
+    <!-- ASSESSMENT VIEWPORT -->
+    <main class="flex-grow flex items-center justify-center p-6 lg:p-12 relative">
+        <div class="w-full max-w-3xl">
+            
+            <div id="question-area" class="fade-in">
+                <div class="mb-10 text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                        <span class="bg-indigo-50 text-indigo-600 text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-widest border border-indigo-100">Language Proficiency</span>
+                        <button id="flag-btn" onclick="toggleFlag()" class="text-slate-200 hover:text-amber-500 transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M4 4v16a1 1 0 001 1h1a1 1 0 001-1v-7h4.28a2 2 0 011.28.46l1.52 1.14a4 4 0 002.56.92H19a1 1 0 001-1V5a1 1 0 00-1-1h-4.28a2 2 0 01-1.28-.46L11.92 2.4a4 4 0 00-2.56-.92H5a1 1 0 00-1-1z"/></svg>
+                        </button>
+                    </div>
+                    <h2 id="question-text" class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight">Loading question...</h2>
+                </div>
+
+                <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+                   <!-- Answer buttons will be generated by JS -->
+                </div>
+            </div>
+
+            <div class="flex flex-col md:flex-row items-center justify-between border-t border-slate-200 pt-10 gap-6">
+                <div class="flex items-center gap-3">
+                    <button id="prev-btn" onclick="prevQuestion()" disabled class="px-6 py-3 bg-white text-slate-400 border border-slate-100 rounded-2xl font-bold flex items-center transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        Previous
+                    </button>
+                    <button id="skip-btn" onclick="nextQuestion(true)" class="px-6 py-3 text-slate-400 hover:text-slate-600 font-bold hover:bg-slate-100 rounded-2xl transition-all font-bold">Skip</button>
+                </div>
+
+                <button id="next-btn" onclick="nextQuestion()" disabled class="w-full md:w-auto px-10 py-4 bg-indigo-600 text-white rounded-2xl font-bold text-lg shadow-xl shadow-indigo-100 transition-all disabled:opacity-50 disabled:grayscale disabled:shadow-none hover:bg-indigo-700 flex items-center justify-center">
+                    Next Question
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- COMPLETION MODAL -->
+    <div id="completion-overlay" class="hidden fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center p-8 text-center">
+        <div class="w-24 h-24 bg-indigo-50 text-indigo-600 rounded-3xl flex items-center justify-center mb-8">
+            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Grammar Complete!</h2>
+        <p class="text-slate-500 text-lg max-w-md mb-12 leading-relaxed">Impressive! You've finished the grammar section. Your results are being processed by our team.</p>
+        <div class="flex flex-col md:flex-row gap-4">
+             <a href="dashboard-student.html" class="bg-indigo-600 hover:bg-indigo-700 text-white px-10 py-4 rounded-2xl font-bold text-lg shadow-xl shadow-indigo-100 transition-all">Return to Dashboard</a>
+             <button onclick="location.reload()" class="bg-white text-slate-500 border border-slate-200 px-10 py-4 rounded-2xl font-bold hover:bg-slate-50 transition-all">Restart Section</button>
+        </div>
+    </div>
+
+    <script>
+        /* BACKEND INTEGRATION NOTE: Replace this 'testData' with your real questions from Django. 
+           In production, you'll dynamically fetch this JSON based on the user's progress. */
+        const testData = {
+            questions: [
+                { id: 1, text: "Choose the correct sentence:", options: ["She dont like apples.", "She doesn't like apples.", "She doesn't likes apples.", "She don't likes apples."], answer: "She doesn't like apples." },
+                { id: 2, text: "Which word is an adjective?", options: ["Run", "Quickly", "Beautiful", "Happiness"], answer: "Beautiful" },
+                { id: 3, text: "Select the correctly punctuated sentence:", options: ["Where are you going.", "Its a sunny day!", "I'm going home, said Alex.", "Its late; let's leave."], answer: "Its late; let's leave." },
+                { id: 4, text: "Identify the past tense of 'Drink':", options: ["Drinked", "Dranked", "Drank", "Drunk"], answer: "Drank" },
+                { id: 5, text: "Choose the correct pronoun: '____ and I went to the store.'", options: ["Me", "Us", "Him", "He"], answer: "He" },
+                { id: 6, text: "Identify the conjunction in this sentence: 'I wanted to sleep, but the baby was crying.'", options: ["Wanted", "Sleep", "But", "Crying"], answer: "But" },
+                { id: 7, text: "Which sentence is written in the active voice?", options: ["The cake was eaten by the dog.", "The dog ate the cake.", "The dog has had the cake eaten.", "The dog was eating cake."], answer: "The dog ate the cake." },
+                { id: 8, text: "Choose the word that means the opposite of 'Ancient':", options: ["Old", "Historic", "Modern", "Classic"], answer: "Modern" }
+            ]
+        };
+
+        let currentIdx = 0;
+        let userAnswers = new Array(testData.questions.length).fill(null);
+        let flaggedQuestions = new Array(testData.questions.length).fill(false);
+        let remainingTime = 900; // 15 minutes
+        let timerInterval;
+
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('timer').innerText = "15:00";
+            renderQuestion();
+            startTimer();
+        });
+
+        function renderQuestion() {
+            const question = testData.questions[currentIdx];
+            const area = document.getElementById('question-area');
+            
+            area.classList.remove('fade-in');
+            area.classList.add('fade-out');
+
+            setTimeout(() => {
+                document.getElementById('question-text').innerText = question.text;
+                document.getElementById('question-counter').innerText = `Question ${currentIdx + 1} of ${testData.questions.length}`;
+                
+                const progressPercent = Math.round(((currentIdx + 1) / testData.questions.length) * 100);
+                document.getElementById('progress-bar').style.width = progressPercent + '%';
+                document.getElementById('progress-percent').innerText = `${progressPercent}%`;
+
+                document.getElementById('flag-btn').style.color = flaggedQuestions[currentIdx] ? '#F59E0B' : '#E2E8F0';
+
+                const container = document.getElementById('options-container');
+                container.innerHTML = '';
+                
+                question.options.forEach((opt) => {
+                    const btn = document.createElement('button');
+                    const isSelected = userAnswers[currentIdx] === opt;
+                    btn.className = `option-card text-left p-6 md:p-8 border-2 rounded-3xl flex items-center justify-between font-bold text-slate-700 bg-white hover:border-indigo-200 transition-all ${isSelected ? 'selected ring-2 ring-indigo-500 border-indigo-500 bg-indigo-50' : 'border-slate-100 shadow-sm'}`;
+                    btn.innerHTML = `
+                        <span>${opt}</span>
+                        <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center ${isSelected ? 'bg-indigo-600 border-indigo-600' : 'border-slate-100'}">
+                           <div class="w-1.5 h-1.5 bg-white rounded-full ${isSelected ? 'opacity-100' : 'opacity-0'}"></div>
+                        </div>
+                    `;
+                    btn.onclick = () => selectOption(opt);
+                    container.appendChild(btn);
+                });
+
+                document.getElementById('prev-btn').disabled = (currentIdx === 0);
+                document.getElementById('next-btn').disabled = (userAnswers[currentIdx] === null);
+                document.getElementById('next-btn').innerText = (currentIdx === testData.questions.length - 1) ? "Finish Grammar" : "Next Question";
+
+                area.classList.remove('fade-out');
+                area.classList.add('fade-in');
+            }, 300);
+        }
+
+        function selectOption(val) {
+            userAnswers[currentIdx] = val;
+            renderQuestion();
+        }
+
+        function nextQuestion() {
+            if (currentIdx < testData.questions.length - 1) {
+                currentIdx++;
+                renderQuestion();
+            } else {
+                // Done with Grammar -> Go to Reading
+                window.location.href = "test-reading.html";
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                renderQuestion();
+            }
+        }
+
+        function toggleFlag() {
+            flaggedQuestions[currentIdx] = !flaggedQuestions[currentIdx];
+            renderQuestion();
+        }
+
+        function completeTest() {
+            clearInterval(timerInterval);
+            document.getElementById('completion-overlay').classList.remove('hidden');
+            /* CALCULATE FINAL GRAMMAR SCORE */
+            const score = userAnswers.filter((ans, idx) => ans === testData.questions[idx].answer).length;
+            console.log(`Final Grammar Score: ${score}/${testData.questions.length}`);
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                remainingTime--;
+                const mins = Math.floor(remainingTime / 60);
+                const secs = remainingTime % 60;
+                document.getElementById('timer').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                if (remainingTime <= 0) {
+                    clearInterval(timerInterval);
+                    completeTest();
+                }
+            }, 1000);
+        }
+
+        function saveAndExit() {
+            if(confirm("Save your grammar progress and return to dashboard?")) {
+                window.location.href = "dashboard-student.html";
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Engine | LearnAssist AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB',
+                        primaryHover: '#1D4ED8',
+                        secondary: '#6366F1',
+                        accent: '#14B8A6',
+                        neutralBg: '#F8FAFC'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .option-card { transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1); }
+        .option-card:hover { transform: translateY(-2px); }
+        .option-card.selected { border-color: #2563EB; background-color: #EFF6FF; ring: 2px; ring-color: #2563EB; }
+        
+        /* Animation for question transition */
+        #question-area { transition: opacity 0.3s ease, transform 0.3s ease; }
+        .fade-out { opacity: 0; transform: translateX(-10px); }
+        .fade-in { opacity: 1; transform: translateX(0); }
+    </style>
+</head>
+<body class="bg-neutralBg min-h-screen font-sans text-slate-800 flex flex-col overflow-x-hidden">
+
+    <!-- ASSESSMENT HEADER -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 px-6 py-4">
+        <div class="max-w-5xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <div class="flex items-center gap-4">
+                 <div class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center font-bold text-xl shadow-lg shadow-blue-100">LA</div>
+                 <div>
+                    <h1 id="test-title" class="font-bold text-slate-900 leading-tight text-lg">Mathematics Diagnostic</h1>
+                    <p id="test-domain" class="text-[10px] text-slate-400 font-extrabold uppercase tracking-[0.2em]">Module 1: Numerical Reasoning</p>
+                 </div>
+            </div>
+
+            <!-- PROGRESS & TIMER -->
+            <div class="flex flex-grow max-w-lg items-center gap-6">
+                <!-- Progress bar -->
+                <div class="flex-grow">
+                    <div class="flex justify-between text-[10px] font-bold text-slate-500 mb-1.5 uppercase">
+                        <span id="question-counter">Question 1 of 10</span>
+                        <span id="progress-percent">10%</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div id="progress-bar" class="h-full bg-primary rounded-full transition-all duration-500 ease-out" style="width: 10%;"></div>
+                    </div>
+                </div>
+                <!-- Timer -->
+                <div class="bg-slate-900 text-white px-4 py-2 rounded-xl flex items-center gap-2 shadow-inner border border-white/10 shrink-0">
+                    <svg class="w-4 h-4 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    <span id="timer" class="font-mono font-bold text-sm">14:59</span>
+                </div>
+            </div>
+
+            <button onclick="saveAndExit()" class="text-[10px] font-extrabold text-slate-400 hover:text-slate-600 uppercase tracking-widest px-4 py-2.5 border border-slate-100 rounded-xl hover:bg-white transition-all">Save Progress</button>
+        </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="flex-grow flex items-center justify-center p-6 lg:p-12 relative">
+        
+        <div class="w-full max-w-3xl">
+            
+            <!-- QUESTION BOX -->
+            <div id="question-area" class="fade-in">
+                <!-- Question Header -->
+                <div class="mb-10 text-center md:text-left">
+                    <div class="flex items-center justify-center md:justify-start gap-3 mb-4">
+                        <span class="bg-blue-50 text-primary text-[10px] font-extrabold px-3 py-1 rounded-full uppercase tracking-widest border border-blue-100">Multiple Choice</span>
+                        <button id="flag-btn" onclick="toggleFlag()" class="text-slate-300 hover:text-amber-500 transition-all">
+                            <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24"><path d="M4 4v16a1 1 0 001 1h1a1 1 0 001-1v-7h4.28a2 2 0 011.28.46l1.52 1.14a4 4 0 002.56.92H19a1 1 0 001-1V5a1 1 0 00-1-1h-4.28a2 2 0 01-1.28-.46L11.92 2.4a4 4 0 00-2.56-.92H5a1 1 0 00-1 1z"/></svg>
+                        </button>
+                    </div>
+                    <h2 id="question-text" class="text-2xl md:text-3xl font-extrabold text-slate-900 leading-tight">What is the value of 15 multiplied by 4?</h2>
+                </div>
+
+                <!-- OPTIONAL IMAGE/STIMULUS PLACEHOLDER -->
+                <div id="stimulus-area" class="hidden mb-8 bg-white border border-slate-100 rounded-3xl p-8 flex justify-center items-center shadow-sm">
+                    <!-- Images or special content goes here -->
+                </div>
+
+                <!-- ANSWERS GRID -->
+                <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-12">
+                    <!-- Options buttons will be injected here -->
+                </div>
+            </div>
+
+            <!-- FOOTER NAVIGATION -->
+            <div class="flex flex-col md:flex-row items-center justify-between border-t border-slate-200 pt-10 gap-6">
+                <div class="flex items-center gap-3">
+                    <button id="prev-btn" onclick="prevQuestion()" disabled class="px-6 py-3 bg-white text-slate-400 border border-slate-100 rounded-2xl font-bold flex items-center transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:bg-slate-50">
+                        <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+                        Previous
+                    </button>
+                    <button id="skip-btn" onclick="nextQuestion(true)" class="px-6 py-3 text-slate-400 hover:text-slate-600 font-bold hover:bg-slate-100 rounded-2xl transition-all">Skip</button>
+                </div>
+
+                <button id="next-btn" onclick="nextQuestion()" disabled class="w-full md:w-auto px-10 py-4 bg-primary text-white rounded-2xl font-bold text-lg shadow-xl shadow-blue-100 transition-all disabled:opacity-50 disabled:grayscale disabled:shadow-none hover:bg-primaryHover flex items-center justify-center">
+                    Next Question
+                    <svg class="w-5 h-5 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- COMPLETION OVERLAY (HIDDEN) -->
+    <div id="completion-overlay" class="hidden fixed inset-0 z-[100] bg-white flex flex-col items-center justify-center p-8 text-center animate-fade-in">
+        <div class="w-24 h-24 bg-emerald-50 text-emerald-600 rounded-3xl flex items-center justify-center mb-8 shadow-sm">
+            <svg class="w-12 h-12" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="3" d="M5 13l4 4L19 7"/></svg>
+        </div>
+        <h2 class="text-4xl font-extrabold text-slate-900 mb-4">Module Complete!</h2>
+        <p class="text-slate-500 text-lg max-w-md mb-12">Great work! You've finished this diagnostic module. Your results are being analyzed by our engine.</p>
+        <div class="flex flex-col md:flex-row gap-4">
+             <a href="dashboard-student.html" class="bg-primary hover:bg-primaryHover text-white px-10 py-4 rounded-2xl font-bold text-lg shadow-xl shadow-blue-100 transition-all">Return to Dashboard</a>
+             <button onclick="location.reload()" class="bg-white text-slate-500 border border-slate-200 px-10 py-4 rounded-2xl font-bold hover:bg-slate-50 transition-all">Start Next Module</button>
+        </div>
+    </div>
+
+    <!-- ENGINE LOGIC -->
+    <script>
+        /**
+         * REUSE INSTRUCTIONS:
+         * 1. Replace the 'testData' object with data from your backend.
+         * 2. The engine handles all UI state (timer, progress, selection).
+         * 3. 'testData.domain' controls the branding colors/labels at the top.
+         */
+
+        const testData = {
+            title: "Mathematics Diagnostic",
+            domain: "Module 1: Numerical Reasoning",
+            timeLimit: 900, // 15 minutes in seconds
+            questions: [
+                { id: 1, text: "Calculate 15 multiplied by 4.", options: ["45", "60", "55", "70"], answer: "60" },
+                { id: 2, text: "If a train travels at 60km/h, how far does it go in 3 hours?", options: ["120km", "200km", "180km", "90km"], answer: "180km" },
+                { id: 3, text: "What comes next in the sequence: 2, 4, 8, 16, ...?", options: ["24", "32", "20", "48"], answer: "32" },
+                { id: 4, text: "Solve for X: X + 22 = 50", options: ["28", "38", "32", "22"], answer: "28" },
+                { id: 5, text: "Which shape has 5 sides?", options: ["Hexagon", "Pentagon", "Square", "Triangle"], answer: "Pentagon" }
+            ]
+        };
+
+        let currentIdx = 0;
+        let userAnswers = new Array(testData.questions.length).fill(null);
+        let flaggedQuestions = new Array(testData.questions.length).fill(false);
+        let remainingTime = testData.timeLimit;
+        let timerInterval;
+
+        // INITIALIZE ENGINE
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('test-title').innerText = testData.title;
+            document.getElementById('test-domain').innerText = testData.domain;
+            renderQuestion();
+            startTimer();
+        });
+
+        function renderQuestion() {
+            const question = testData.questions[currentIdx];
+            const area = document.getElementById('question-area');
+            
+            // Fade Animation
+            area.classList.remove('fade-in');
+            area.classList.add('fade-out');
+
+            setTimeout(() => {
+                document.getElementById('question-text').innerText = question.text;
+                document.getElementById('question-counter').innerText = `Question ${currentIdx + 1} of ${testData.questions.length}`;
+                
+                // Update Progress bar
+                const progressPercent = Math.round(((currentIdx + 1) / testData.questions.length) * 100);
+                document.getElementById('progress-bar').style.width = progressPercent + '%';
+                document.getElementById('progress-percent').innerText = `${progressPercent}%`;
+
+                // Update Flag state
+                const flagColor = flaggedQuestions[currentIdx] ? '#F59E0B' : '#E2E8F0';
+                document.getElementById('flag-btn').style.color = flagColor;
+
+                // Render Options
+                const container = document.getElementById('options-container');
+                container.innerHTML = '';
+                question.options.forEach((opt, idx) => {
+                    const btn = document.createElement('button');
+                    btn.className = `option-card text-left p-6 md:p-8 border-2 border-slate-100 rounded-3xl flex items-center justify-between font-bold text-slate-700 bg-white hover:border-primary/30 transition-all ${userAnswers[currentIdx] === opt ? 'selected' : ''}`;
+                    btn.innerHTML = `
+                        <span>${opt}</span>
+                        <div class="w-6 h-6 rounded-full border-2 border-slate-200 flex items-center justify-center ${userAnswers[currentIdx] === opt ? 'bg-primary border-primary' : ''}">
+                           <div class="w-1.5 h-1.5 bg-white rounded-full ${userAnswers[currentIdx] === opt ? 'opacity-100' : 'opacity-0'}"></div>
+                        </div>
+                    `;
+                    btn.onclick = () => selectOption(opt);
+                    container.appendChild(btn);
+                });
+
+                // Update Nav Buttons
+                document.getElementById('prev-btn').disabled = (currentIdx === 0);
+                document.getElementById('next-btn').disabled = (userAnswers[currentIdx] === null);
+                document.getElementById('next-btn').innerText = (currentIdx === testData.questions.length - 1) ? "Finish Test" : "Next Question";
+
+                area.classList.remove('fade-out');
+                area.classList.add('fade-in');
+            }, 300);
+        }
+
+        function selectOption(val) {
+            userAnswers[currentIdx] = val;
+            renderQuestion(); // Re-render to show selected state
+        }
+
+        function nextQuestion(isSkip = false) {
+            if (currentIdx < testData.questions.length - 1) {
+                currentIdx++;
+                renderQuestion();
+            } else {
+                completeTest();
+            }
+        }
+
+        function prevQuestion() {
+            if (currentIdx > 0) {
+                currentIdx--;
+                renderQuestion();
+            }
+        }
+
+        function toggleFlag() {
+            flaggedQuestions[currentIdx] = !flaggedQuestions[currentIdx];
+            renderQuestion();
+        }
+
+        function completeTest() {
+            clearInterval(timerInterval);
+            document.getElementById('completion-overlay').classList.remove('hidden');
+        }
+
+        function startTimer() {
+            timerInterval = setInterval(() => {
+                remainingTime--;
+                const mins = Math.floor(remainingTime / 60);
+                const secs = remainingTime % 60;
+                document.getElementById('timer').innerText = `${mins}:${secs < 10 ? '0' : ''}${secs}`;
+                
+                if (remainingTime <= 0) {
+                    clearInterval(timerInterval);
+                    completeTest();
+                }
+            }, 1000);
+        }
+
+        function saveAndExit() {
+            alert("Progress saved! Returning to dashboard.");
+            window.location.href = "dashboard-student.html";
+        }
+    </script>
+</body>
+</html>

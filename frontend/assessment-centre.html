@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assessment Centre | LearnAssist AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB',
+                        secondary: '#6366F1',
+                        accent: '#14B8A6',
+                        neutralBg: '#F8FAFC'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        .test-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .test-card:hover { transform: translateY(-8px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.05), 0 10px 10px -5px rgba(0, 0, 0, 0.01); }
+        .grade-badge { position: absolute; top: 1.5rem; right: 1.5rem; }
+    </style>
+</head>
+<body class="bg-neutralBg min-h-screen font-sans text-slate-800 flex flex-col overflow-x-hidden">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-50 px-8 py-5 flex items-center justify-between">
+        <div class="flex items-center gap-4">
+             <div class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center font-bold text-xl shadow-lg">📝</div>
+             <div>
+                <h1 class="font-extrabold text-slate-900 text-lg leading-tight">Assessment Centre</h1>
+                <p class="text-[10px] text-slate-400 font-extrabold uppercase tracking-widest">Select a module to begin</p>
+             </div>
+        </div>
+        <a href="dashboard-student.html" class="text-sm font-bold text-slate-500 hover:text-primary transition-all flex items-center bg-slate-50 px-5 py-2.5 rounded-xl border border-slate-100">
+            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7-7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            Back to Dashboard
+        </a>
+    </header>
+
+    <!-- CONTENT -->
+    <main class="flex-grow py-16 px-6">
+        <div class="max-w-6xl mx-auto space-y-12">
+            
+            <div class="text-center max-w-2xl mx-auto mb-16">
+                 <h2 class="text-4xl font-black text-slate-900 mb-4 tracking-tight">Main Diagnostic Sequence</h2>
+                 <p class="text-slate-500 font-medium leading-relaxed italic text-lg opacity-80">"Every test helps us understand your unique learning style better. Take your time, focus, and do your best!"</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                 
+                 <!-- MATHEMATICS CARD -->
+                 <a href="test-mathematics.html" class="bg-white rounded-[2.5rem] border border-slate-100 p-10 test-card group relative">
+                    <span class="bg-blue-50 text-blue-600 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-lg border border-blue-100 mb-6 inline-block">Module 1</span>
+                    <div class="w-16 h-16 bg-blue-600 text-white rounded-2xl flex items-center justify-center font-black text-3xl mb-8 shadow-lg shadow-blue-100 transition-transform group-hover:scale-110">∑</div>
+                    <h3 class="text-2xl font-black text-slate-900 group-hover:text-blue-600 transition-all mb-4">Mathematics</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Numbers, sequences, and logical arithmetic patterns. Helps analyze numerical reasoning.</p>
+                    <div class="flex items-center justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest border-t border-slate-50 pt-6">
+                         <span>8 Questions</span>
+                         <span>15-20 Mins</span>
+                    </div>
+                 </a>
+
+                 <!-- GRAMMAR CARD -->
+                 <a href="test-grammar.html" class="bg-white rounded-[2.5rem] border border-slate-100 p-10 test-card group relative">
+                    <span class="bg-indigo-50 text-indigo-600 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-lg border border-indigo-100 mb-6 inline-block">Module 2</span>
+                    <div class="w-16 h-16 bg-indigo-600 text-white rounded-2xl flex items-center justify-center font-black text-3xl mb-8 shadow-lg shadow-indigo-100 transition-transform group-hover:scale-110">Ab</div>
+                    <h3 class="text-2xl font-black text-slate-900 group-hover:text-indigo-600 transition-all mb-4">Grammar & Syntax</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Sentence structure, tenses, and language usage. Helps identify linguistic patterns.</p>
+                    <div class="flex items-center justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest border-t border-slate-50 pt-6">
+                         <span>8 Questions</span>
+                         <span>15 Mins</span>
+                    </div>
+                 </a>
+
+                 <!-- READING CARD -->
+                 <a href="test-reading.html" class="bg-white rounded-[2.5rem] border border-slate-100 p-10 test-card group relative">
+                    <span class="bg-teal-50 text-teal-600 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-lg border border-teal-100 mb-6 inline-block">Module 3</span>
+                    <div class="w-16 h-16 bg-teal-600 text-white rounded-2xl flex items-center justify-center font-black text-3xl mb-8 shadow-lg shadow-teal-100 transition-transform group-hover:scale-110">📖</div>
+                    <h3 class="text-2xl font-black text-slate-900 group-hover:text-teal-600 transition-all mb-4">Reading Comp.</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Understanding context, inference, and main ideas from long-form passages.</p>
+                    <div class="flex items-center justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest border-t border-slate-50 pt-6">
+                         <span>5 Questions</span>
+                         <span>25 Mins</span>
+                    </div>
+                 </a>
+
+                 <!-- MEMORY CARD -->
+                 <a href="test-memory.html" class="bg-white rounded-[2.5rem] border border-slate-100 p-10 test-card group relative">
+                    <span class="bg-purple-50 text-purple-600 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-lg border border-purple-100 mb-6 inline-block">Module 4</span>
+                    <div class="w-16 h-16 bg-purple-600 text-white rounded-2xl flex items-center justify-center font-black text-3xl mb-8 shadow-lg shadow-purple-100 transition-transform group-hover:scale-110">🧠</div>
+                    <h3 class="text-2xl font-black text-slate-900 group-hover:text-purple-600 transition-all mb-4">Memory Recall</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Gamified exercise for short-term and visual memory retention patterns.</p>
+                    <div class="flex items-center justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest border-t border-slate-50 pt-6">
+                         <span>2 Game Levels</span>
+                         <span>10 Mins</span>
+                    </div>
+                 </a>
+
+                 <!-- REASONING CARD -->
+                 <a href="test-reasoning.html" class="bg-white rounded-[2.5rem] border border-slate-100 p-10 test-card group relative overflow-hidden">
+                    <span class="bg-emerald-50 text-emerald-600 text-[10px] font-black uppercase tracking-widest px-3 py-1 rounded-lg border border-emerald-100 mb-6 inline-block">Module 5</span>
+                    <div class="w-16 h-16 bg-emerald-600 text-white rounded-2xl flex items-center justify-center font-black text-3xl mb-8 shadow-lg shadow-emerald-100 transition-transform group-hover:scale-110">🧩</div>
+                    <h3 class="text-2xl font-black text-slate-900 group-hover:text-emerald-600 transition-all mb-4">Logical Reasoning</h3>
+                    <p class="text-slate-500 text-sm leading-relaxed mb-8">Pattern discovery and abstract visual sequence logic challenges.</p>
+                    <div class="flex items-center justify-between text-[10px] font-black text-slate-400 uppercase tracking-widest border-t border-slate-50 pt-6">
+                         <span>8 Questions</span>
+                         <span>15-20 Mins</span>
+                    </div>
+                 </a>
+
+                 <!-- RESULTS / SUMMARY ACTION -->
+                 <div class="bg-gradient-to-br from-primary to-secondary rounded-[2.5rem] p-10 text-white shadow-xl shadow-blue-100 flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-black mb-4">View All Results</h3>
+                        <p class="text-blue-100 text-sm opacity-80 leading-relaxed mb-8">Finished all your tests? See your full cognitive profile and recommendations here.</p>
+                    </div>
+                    <a href="assessment-results.html" class="w-full py-4 bg-white text-primary font-black uppercase tracking-widest text-xs rounded-2xl text-center shadow-lg hover:scale-105 transition-all">Go to Full Summary</a>
+                 </div>
+
+            </div>
+
+             <!-- FOOTER GUIDANCE -->
+             <div class="mt-16 pt-12 border-t border-slate-100 flex flex-col items-center">
+                <div class="bg-amber-50 p-6 rounded-2xl max-w-2xl text-center border border-amber-100">
+                   <p class="text-[10px] font-black text-amber-500 uppercase tracking-widest mb-2">Centre Guidance</p>
+                   <p class="text-xs text-amber-700/80 leading-relaxed italic">“You don’t have to finish all tests in one sitting. Your progress is saved automatically when you complete a module.”</p>
+                </div>
+           </div>
+
+        </div>
+    </main>
+
+</body>
+</html>

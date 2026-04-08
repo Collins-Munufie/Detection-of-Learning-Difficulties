@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LearnAssist AI | Detection & Personalization</title>
+    <!-- Tailwind CSS CDN for instant styling in static prototype -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Custom Tailwind Config mapping to our Design System -->
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#2563EB',   /* blue-600 */
+                        primaryHover: '#1D4ED8', /* blue-700 */
+                        secondary: '#6366F1', /* indigo-500 */
+                        accent: '#14B8A6',    /* teal-500 */
+                        neutralBg: '#F8FAFC'  /* slate-50 */
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Inter Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Smooth scroll for anchor links */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* FAQ Accordion Transitions */
+        .faq-content {
+            transition: max-height 0.35s ease-out, opacity 0.35s ease-out, padding 0.35s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+
+        .faq-content.open {
+            max-height: 300px;
+            opacity: 1;
+            padding-top: 1rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .faq-icon {
+            transition: transform 0.3s ease;
+        }
+
+        .faq-icon.open {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+
+<body class="bg-neutralBg text-slate-800 antialiased">
+
+    <!-- ==============================================
+         1. STICKY RESPONSIVE NAVBAR
+         ============================================== -->
+    <nav class="fixed w-full z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 shadow-sm transition-all"
+        id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center cursor-pointer">
+                    <div
+                        class="w-10 h-10 bg-primary text-white rounded-xl flex items-center justify-center font-bold text-xl mr-3 shadow-md">
+                        LA
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight text-slate-900">LearnAssist<span
+                            class="text-primary">.AI</span></span>
+                </div>
+
+                <!-- Desktop Navigation Elements -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="about.html" class="text-slate-600 hover:text-primary font-medium transition-colors">About</a>
+                    <a href="#how-it-works" class="text-slate-600 hover:text-primary font-medium transition-colors">How it Works</a>
+                    <a href="faq.html" class="text-slate-600 hover:text-primary font-medium transition-colors">FAQ</a>
+                    <a href="contact.html" class="text-slate-600 hover:text-primary font-medium transition-colors">Contact</a>
+                </div>
+
+                <!-- CTA Navigation Buttons -->
+                <div class="hidden md:flex items-center space-x-4">
+                    <a href="login-student.html" class="text-slate-600 hover:text-slate-900 font-medium px-3 py-2">Log in</a>
+                    <a href="register-student.html"
+                        class="bg-primary hover:bg-primaryHover text-white px-6 py-2.5 rounded-lg font-medium shadow-sm shadow-blue-200 transition-all focus:ring-4 focus:ring-blue-100">Get
+                        Started</a>
+                </div>
+
+                <!-- Mobile Menu Hamburger -->
+                <div class="md:hidden flex items-center">
+                    <button id="mobile-menu-btn" class="text-slate-500 hover:text-slate-900 focus:outline-none p-2">
+                        <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-slate-100 absolute w-full shadow-lg">
+            <div class="px-4 pt-2 pb-6 space-y-2 flex flex-col">
+                <a href="about.html" class="block px-3 py-3 text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md font-medium">About</a>
+                <a href="#how-it-works" class="block px-3 py-3 text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md font-medium">How it Works</a>
+                <a href="faq.html" class="block px-3 py-3 text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md font-medium">FAQ</a>
+                <a href="contact.html" class="block px-3 py-3 text-slate-600 hover:text-primary hover:bg-slate-50 rounded-md font-medium">Contact</a>
+                <div class="border-t border-slate-100 my-2 pt-2 flex flex-col space-y-3">
+                    <a href="login-student.html"
+                        class="block text-center px-3 py-2.5 text-slate-700 font-medium border border-slate-300 rounded-lg">Log
+                        in</a>
+                    <a href="register-student.html"
+                        class="block text-center px-3 py-2.5 bg-primary text-white font-medium rounded-lg shadow-sm">Get
+                        Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ==============================================
+         2. HERO SECTION
+         ============================================== -->
+    <header class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Background decorative blobs -->
+        <div
+            class="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-blue-100 mix-blend-multiply filter blur-3xl opacity-70 animate-blob">
+        </div>
+        <div
+            class="absolute top-40 left-10 w-72 h-72 rounded-full bg-indigo-100 mix-blend-multiply filter blur-3xl opacity-70 animate-blob animation-delay-2000">
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            <span
+                class="inline-block py-1 px-3 rounded-full bg-blue-50 border border-blue-200 text-blue-700 font-semibold text-sm mb-6 shadow-sm">
+                Empowering Every Student to Succeed
+            </span>
+            <h1
+                class="text-4xl md:text-5xl lg:text-6xl font-extrabold text-slate-900 tracking-tight mb-6 leading-tight max-w-4xl mx-auto">
+                Discover How You Learn Best with <span
+                    class="text-transparent bg-clip-text bg-gradient-to-r from-primary to-secondary">AI-Powered
+                    Insights.</span>
+            </h1>
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-slate-600 mb-10 leading-relaxed">
+                An intelligent educational platform that playfully detects learning difficulties early, and provides
+                personalized materials tailored to every cognitive style.
+            </p>
+            <div class="flex flex-col sm:flex-row justify-center items-center gap-4">
+                <a href="register-student.html"
+                    class="w-full sm:w-auto bg-primary hover:bg-primaryHover text-white px-8 py-3.5 rounded-xl font-semibold shadow-lg shadow-blue-100 transition-all text-lg">
+                    Get Started Free
+                </a>
+                <a href="#how-it-works"
+                    class="w-full sm:w-auto bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 px-8 py-3.5 rounded-xl font-semibold transition-all text-lg shadow-sm">
+                    Learn More
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==============================================
+         3. PLATFORM EXPLANATION
+         ============================================== -->
+    <section class="py-16 bg-white border-y border-slate-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-2xl md:text-3xl font-bold text-slate-800 mb-6">Every Mind is Unique. Your Education Should
+                Be Too.</h2>
+            <p class="text-lg text-slate-600 leading-relaxed">
+                LearnAssist isn't just a testing platform—it's a supportive environment. Many students struggle silently
+                with learning difficulties simply because educational materials aren't tailored to their cognitive
+                processing style. Our platform acts as a bridge: evaluating learning blocks gently, and automatically
+                adapting the delivery of coursework to visual, auditory, or reading-focused formats.
+            </p>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         4. HOW IT WORKS (4 STEPS)
+         ============================================== -->
+    <section id="how-it-works" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Process</h2>
+                <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900">How LearnAssist Works</h3>
+                <p class="mt-4 text-lg text-slate-600">A seamless journey from initial assessment to mastery of a
+                    subject.</p>
+            </div>
+
+            <div class="grid md:grid-cols-4 gap-8">
+                <!-- Step 1 -->
+                <div
+                    class="relative bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow text-center md:text-left">
+                    <div
+                        class="w-14 h-14 bg-blue-100 text-primary rounded-xl flex items-center justify-center font-bold text-2xl mb-6 mx-auto md:mx-0">
+                        1
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3">Diagnostic Play</h4>
+                    <p class="text-slate-600 leading-relaxed">Students engage in gamified, stress-free cognitive
+                        assessments to baseline their skills.</p>
+                </div>
+                <!-- Step 2 -->
+                <div
+                    class="relative bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow text-center md:text-left">
+                    <div
+                        class="w-14 h-14 bg-indigo-100 text-secondary rounded-xl flex items-center justify-center font-bold text-2xl mb-6 mx-auto md:mx-0">
+                        2
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3">AI Classification</h4>
+                    <p class="text-slate-600 leading-relaxed">Our ML model identifies patterns that may indicate
+                        learning difficulties or specific learning styles.</p>
+                </div>
+                <!-- Step 3 -->
+                <div
+                    class="relative bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow text-center md:text-left">
+                    <div
+                        class="w-14 h-14 bg-teal-100 text-accent rounded-xl flex items-center justify-center font-bold text-2xl mb-6 mx-auto md:mx-0">
+                        3
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3">Personalization</h4>
+                    <p class="text-slate-600 leading-relaxed">Course materials are instantly reformatted (audio, visual,
+                        or reading-focused) to suit the student.</p>
+                </div>
+                <!-- Step 4 -->
+                <div
+                    class="relative bg-white p-8 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-shadow text-center md:text-left">
+                    <div
+                        class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center font-bold text-2xl mb-6 mx-auto md:mx-0">
+                        4
+                    </div>
+                    <h4 class="text-xl font-bold text-slate-800 mb-3">Track Progress</h4>
+                    <p class="text-slate-600 leading-relaxed">Teachers and students review performance dashboards to
+                        celebrate wins and adjust strategies.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         5. FEATURES SECTION
+         ============================================== -->
+    <section id="features" class="py-24 bg-white relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Text Content -->
+                <div>
+                    <h2 class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Core Features</h2>
+                    <h3 class="text-3xl md:text-4xl font-extrabold text-slate-900 mb-6 leading-tight">Specifically
+                        Designed to Remove Learning Barriers</h3>
+
+                    <div class="space-y-8 mt-10">
+                        <!-- Feature Item -->
+                        <div class="flex">
+                            <div class="flex-shrink-0 mt-1">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center text-primary">
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                                        <path fill-rule="evenodd"
+                                            d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold text-slate-900">Multi-Modal Content</h4>
+                                <p class="mt-2 text-slate-600 leading-relaxed">Access lessons in Text-to-Speech,
+                                    Infographics, or simplified text formats depending on your diagnosed needs.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature Item -->
+                        <div class="flex">
+                            <div class="flex-shrink-0 mt-1">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-indigo-100 flex items-center justify-center text-secondary">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold text-slate-900">Low-Anxiety Assessments</h4>
+                                <p class="mt-2 text-slate-600 leading-relaxed">No ticking red clocks. Our diagnostics
+                                    are built with supportive UX principles so students focus on thinking, not
+                                    panicking.</p>
+                            </div>
+                        </div>
+
+                        <!-- Feature Item -->
+                        <div class="flex">
+                            <div class="flex-shrink-0 mt-1">
+                                <div
+                                    class="w-10 h-10 rounded-full bg-teal-100 flex items-center justify-center text-accent">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                                        </path>
+                                    </svg>
+                                </div>
+                            </div>
+                            <div class="ml-4">
+                                <h4 class="text-xl font-bold text-slate-900">Teacher Insights Dashboard</h4>
+                                <p class="mt-2 text-slate-600 leading-relaxed">Educators receive actionable data on how
+                                    their class performs holistically, prioritizing early intervention.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Abstract UI Representation -->
+                <div class="relative">
+                    <div
+                        class="absolute inset-0 bg-gradient-to-r from-blue-100 to-indigo-50 transform skew-y-3 rounded-3xl -z-10">
+                    </div>
+                    <div class="bg-white rounded-xl shadow-xl border border-slate-100 p-6 relative z-10">
+                        <!-- Mockup inside the card -->
+                        <div class="flex items-center justify-between mb-6">
+                            <h5 class="font-bold text-slate-800">Your Learning Style</h5>
+                            <span class="bg-indigo-100 text-indigo-700 text-xs font-bold px-3 py-1 rounded-full">Visual
+                                Learner</span>
+                        </div>
+                        <div class="space-y-4">
+                            <div class="h-4 bg-slate-100 rounded-full w-full">
+                                <div class="h-4 bg-primary rounded-full w-3/4"></div>
+                            </div>
+                            <div class="text-sm text-slate-500 mb-6">Visual Comprehension: 75% Strong</div>
+
+                            <hr class="border-slate-100">
+
+                            <h6 class="font-semibold text-sm text-slate-700 pt-2">Recommended Format Today:</h6>
+                            <div
+                                class="flex items-center gap-4 bg-slate-50 p-4 rounded-lg mt-2 border border-slate-100">
+                                <div
+                                    class="w-12 h-12 bg-blue-100 text-primary rounded-lg flex items-center justify-center">
+                                    <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd"
+                                            d="M4 3a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V5a2 2 0 00-2-2H4zm12 12H4l4-8 3 6 2-4 3 6z"
+                                            clip-rule="evenodd" />
+                                    </svg>
+                                </div>
+                                <div>
+                                    <p class="font-bold text-slate-800">Chapter 4: Infographics</p>
+                                    <p class="text-xs text-slate-500">Based on your recent assessment.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         6. WHY IT MATTERS (IMPACT)
+         ============================================== -->
+    <section class="py-24 bg-slate-900 text-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <h2 class="text-3xl md:text-4xl font-extrabold mb-6">Why Early Detection Matters</h2>
+            <p class="text-xl text-slate-400 max-w-3xl mx-auto leading-relaxed mb-16">
+                Students with undiagnosed learning difficulties often suffer from low self-esteem. By detecting these
+                hurdles early—and treating them as unique learning styles rather than deficits—we can transform
+                frustration into achievement.
+            </p>
+
+            <div class="grid sm:grid-cols-3 gap-8">
+                <div>
+                    <div class="text-5xl font-extrabold text-blue-400 mb-4">1 in 5</div>
+                    <p class="text-slate-300">Students have a learning or attention issue.</p>
+                </div>
+                <div>
+                    <div class="text-5xl font-extrabold text-indigo-400 mb-4">40%</div>
+                    <p class="text-slate-300">Faster comprehension when material matches their format.</p>
+                </div>
+                <div>
+                    <div class="text-5xl font-extrabold text-teal-400 mb-4">100%</div>
+                    <p class="text-slate-300">Supportive environment focused on growth, not grading.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         7. ROLES SECTION (STUDENT/TEACHER/ADMIN)
+         ============================================== -->
+    <section id="roles" class="py-24 bg-slate-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">A Platform for Everyone</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- For Students -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">For Students</h3>
+                    <ul class="space-y-3 text-slate-600">
+                        <li class="flex items-start">
+                            <span class="text-emerald-500 mr-2">✓</span> Take stress-free cognitive quizzes
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-emerald-500 mr-2">✓</span> Access a library of personalized materials
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-emerald-500 mr-2">✓</span> Study based on *your* strengths
+                        </li>
+                    </ul>
+                </div>
+                <!-- For Teachers -->
+                <div
+                    class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200 ring-2 ring-primary relative scale-105">
+                    <div
+                        class="absolute top-0 left-1/2 -translate-x-1/2 -translate-y-1/2 bg-primary text-white px-4 py-1 rounded-full text-sm font-bold shadow-md">
+                        Core User</div>
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">For Teachers</h3>
+                    <ul class="space-y-3 text-slate-600">
+                        <li class="flex items-start">
+                            <span class="text-emerald-500 mr-2">✓</span> Automate difficulty classification via AI
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-emerald-500 mr-2">✓</span> Receive intervention recommendations
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-emerald-500 mr-2">✓</span> Monitor class cognitive trends easily
+                        </li>
+                    </ul>
+                </div>
+                <!-- For Admins -->
+                <div class="bg-white rounded-2xl p-8 shadow-sm border border-slate-200">
+                    <h3 class="text-2xl font-bold text-slate-800 mb-4">For Admins</h3>
+                    <ul class="space-y-3 text-slate-600">
+                        <li class="flex items-start">
+                            <span class="text-emerald-500 mr-2">✓</span> Manage student/teacher rosters
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-emerald-500 mr-2">✓</span> Oversee school-wide analytics
+                        </li>
+                        <li class="flex items-start">
+                            <span class="text-emerald-500 mr-2">✓</span> Ensure privacy and data compliance
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         8. IMPACT / TESTIMONIALS
+         ============================================== -->
+    <section class="py-24 bg-white border-y border-slate-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 text-center mb-16">Creating Real Impact</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-neutralBg p-8 rounded-2xl border border-slate-200">
+                    <div class="flex text-amber-400 mb-4">★★★★★</div>
+                    <p class="text-slate-700 italic mb-6">"LearnAssist completely changed how my student interacts with
+                        reading materials. The switch to audio-assisted formats happened automatically based on her
+                        assessment."</p>
+                    <div class="font-bold text-slate-900">— Sarah J., 8th Grade Teacher</div>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-neutralBg p-8 rounded-2xl border border-slate-200">
+                    <div class="flex text-amber-400 mb-4">★★★★★</div>
+                    <p class="text-slate-700 italic mb-6">"I always felt dumb when I took tests. The games here didn't
+                        feel like tests, and now I get my schoolwork in mind-maps which I actually understand!"</p>
+                    <div class="font-bold text-slate-900">— Alex, Student (Age 14)</div>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-neutralBg p-8 rounded-2xl border border-slate-200">
+                    <div class="flex text-amber-400 mb-4">★★★★★</div>
+                    <p class="text-slate-700 italic mb-6">"As an administrator, the analytics dashboard is invaluable.
+                        We caught learning blocks in October that usually take us until March to notice."</p>
+                    <div class="font-bold text-slate-900">— Mr. Davis, Principal</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         9. FAQ ACCORDION
+         ============================================== -->
+    <section id="faq" class="py-24 bg-slate-50">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900">Frequently Asked Questions</h2>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="bg-white border border-slate-200 rounded-xl px-6 py-4 shadow-sm cursor-pointer faq-card"
+                    onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center text-lg font-bold text-slate-800 select-none">
+                        How does the AI detect learning difficulties?
+                        <span class="faq-icon text-slate-400 transition-transform">▼</span>
+                    </div>
+                    <div class="faq-content text-slate-600 leading-relaxed">
+                        The platform uses machine learning to analyze response times, error patterns, and interaction
+                        methods during the initial diagnostic games. It maps these patterns against known indicators for
+                        issues like Dyslexia, Dyscalculia, or general processing hurdles.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 2 -->
+                <div class="bg-white border border-slate-200 rounded-xl px-6 py-4 shadow-sm cursor-pointer faq-card"
+                    onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center text-lg font-bold text-slate-800 select-none">
+                        Is this a medical diagnosis?
+                        <span class="faq-icon text-slate-400 transition-transform">▼</span>
+                    </div>
+                    <div class="faq-content text-slate-600 leading-relaxed">
+                        No. Our platform provides an educational classification intended to *adapt learning materials*
+                        and alert educators. It is not a clinical medical diagnosis, but rather a supportive tool for
+                        early intervention in schools.
+                    </div>
+                </div>
+
+                <!-- FAQ Item 3 -->
+                <div class="bg-white border border-slate-200 rounded-xl px-6 py-4 shadow-sm cursor-pointer faq-card"
+                    onclick="toggleFaq(this)">
+                    <div class="flex justify-between items-center text-lg font-bold text-slate-800 select-none">
+                        Can teachers upload their own materials?
+                        <span class="faq-icon text-slate-400 transition-transform">▼</span>
+                    </div>
+                    <div class="faq-content text-slate-600 leading-relaxed">
+                        Yes! Teachers can upload standard text documents, and the system can automatically generate
+                        alternate formats (such as text-to-speech outlines or simplified visual summaries) for students
+                        who need them.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==============================================
+         10. FOOTER
+         ============================================== -->
+    <footer class="bg-white border-t border-slate-200 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-12 mb-12">
+                <div class="col-span-1 md:col-span-2">
+                    <span class="font-bold text-2xl tracking-tight text-slate-900 block mb-4">LearnAssist<span
+                            class="text-primary">.AI</span></span>
+                    <p class="text-slate-500 max-w-sm mb-6">
+                        An academic project focused on the detection and classification of learning difficulties among
+                        students and personalization of learning materials.
+                    </p>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-4">Platform</h4>
+                    <ul class="space-y-2">
+                        <li><a href="about.html" class="text-slate-500 hover:text-primary transition-colors">About Us</a></li>
+                        <li><a href="faq.html" class="text-slate-500 hover:text-primary transition-colors">FAQ & Help</a></li>
+                        <li><a href="contact.html" class="text-slate-500 hover:text-primary transition-colors">Contact Support</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-4">Legal</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-slate-500 hover:text-primary transition-colors">Privacy Policy</a>
+                        </li>
+                        <li><a href="#" class="text-slate-500 hover:text-primary transition-colors">Terms of Service</a>
+                        </li>
+                        <li><a href="#" class="text-slate-500 hover:text-primary transition-colors">Data Security</a>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-slate-200 pt-8 flex flex-col md:flex-row justify-between items-center">
+                <p class="text-slate-400 text-sm">© 2026 LearnAssist AI (Final Year Project). All rights reserved.</p>
+                <div class="flex space-x-4 mt-4 md:mt-0">
+                    <!-- Social placeholders -->
+                    <a href="#" class="text-slate-400 hover:text-slate-600">
+                        <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path
+                                d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.798-1.574 2.165-2.724-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.179 0-5.515 2.966-4.797 6.045-4.091-.205-7.719-2.165-10.148-5.144-1.29 2.213-.669 5.108 1.523 6.574-.806-.026-1.566-.247-2.229-.616-.054 2.281 1.581 4.415 3.949 4.89-.693.188-1.452.232-2.224.084.626 1.956 2.444 3.379 4.6 3.419-2.07 1.623-4.678 2.348-7.29 2.04 2.179 1.397 4.768 2.212 7.548 2.212 9.142 0 14.307-7.721 13.995-14.646.962-.695 1.797-1.562 2.457-2.549z" />
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==============================================
+         VANILLA JAVASCRIPT
+         ============================================== -->
+    <script>
+        // 1. Mobile Menu Toggle Logic
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // 2. FAQ Accordion Logic
+        function toggleFaq(card) {
+            const content = card.querySelector('.faq-content');
+            const icon = card.querySelector('.faq-icon');
+
+            // Toggle classes to trigger CSS transitions
+            content.classList.toggle('open');
+            icon.classList.toggle('open');
+        }
+
+        // 3. Navbar Sticky Shrink on Scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                navbar.classList.add('shadow-md', 'bg-white/95');
+                navbar.classList.remove('bg-white/90', 'shadow-sm');
+            } else {
+                navbar.classList.remove('shadow-md', 'bg-white/95');
+                navbar.classList.add('bg-white/90', 'shadow-sm');
+            }
+        });
+    </script>
+</body>
+
+</html>

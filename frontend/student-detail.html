@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Profile | Sarah Mitchell | LearnAssist AI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        teacherPrimary: '#0F172A',
+                        teacherAccent: '#10B981',
+                        teacherWarning: '#F59E0B',
+                        teacherDanger: '#F43F5E',
+                        neutralBg: '#F1F5F9'
+                    },
+                    fontFamily: { sans: ['Inter', 'sans-serif'] }
+                }
+            }
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="bg-neutralBg min-h-screen font-sans text-slate-800 flex flex-col">
+
+    <!-- HEADER / ACTION BAR -->
+    <header class="h-20 bg-white border-b border-slate-200 px-8 flex items-center justify-between sticky top-0 z-50">
+        <div class="flex items-center gap-6">
+            <a href="students-list.html" class="p-2 hover:bg-slate-50 rounded-xl transition-all">
+                <svg class="w-6 h-6 text-slate-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/></svg>
+            </a>
+            <div class="flex items-center gap-4">
+                <div class="w-10 h-10 bg-indigo-100 text-indigo-600 rounded-xl flex items-center justify-center font-bold">AO</div>
+                <div>
+                    <h1 class="text-xl font-black text-slate-900 leading-none">Alex Owens</h1>
+                    <p class="text-[10px] text-slate-400 font-bold uppercase tracking-widest mt-1">Grade 10-A • Student ID: #S-00124</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="flex items-center gap-3">
+            <button class="bg-slate-50 text-slate-500 px-5 py-2.5 rounded-xl text-xs font-bold hover:bg-slate-100 transition-all flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                Print Report
+            </button>
+            <button class="bg-teacherPrimary text-white px-6 py-2.5 rounded-xl text-xs font-bold shadow-lg shadow-slate-200 hover:scale-105 transition-all flex items-center gap-2">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                Export PDF
+            </button>
+        </div>
+    </header>
+
+    <main class="p-8 lg:p-12 overflow-y-auto">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-3 gap-10">
+            
+            <!-- LEFT COLUMN: DIAGNOSTIC & TREND -->
+            <div class="lg:col-span-2 space-y-10">
+                
+                <!-- DOMAIN SCORES -->
+                <div class="bg-white rounded-[2.5rem] border border-slate-200 p-10 shadow-sm">
+                    <div class="flex items-center justify-between mb-10">
+                        <h3 class="text-2xl font-black text-slate-900">Latest Assessment Scores</h3>
+                        <span class="text-[10px] font-black text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100 uppercase tracking-widest">Completed Mar 27</span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                         <!-- Score 1 -->
+                         <div class="p-6 bg-slate-50 border border-slate-100 rounded-[2rem] space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-black text-slate-400 uppercase tracking-widest">Mathematics</span>
+                                <span class="text-lg font-black text-slate-800">18/20</span>
+                            </div>
+                            <div class="w-full bg-white h-2 rounded-full overflow-hidden shadow-inner font-bold">
+                                <div class="bg-teacherAccent h-full rounded-full" style="width: 90%"></div>
+                            </div>
+                         </div>
+                         <!-- Score 2 -->
+                         <div class="p-6 bg-slate-50 border border-slate-100 rounded-[2rem] space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-black text-slate-400 uppercase tracking-widest">Grammar</span>
+                                <span class="text-lg font-black text-slate-800">14/20</span>
+                            </div>
+                            <div class="w-full bg-white h-2 rounded-full overflow-hidden shadow-inner font-bold">
+                                <div class="bg-teacherWarning h-full rounded-full" style="width: 70%"></div>
+                            </div>
+                         </div>
+                         <!-- Score 3 -->
+                         <div class="p-6 bg-slate-50 border border-slate-100 rounded-[2rem] space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-black text-slate-400 uppercase tracking-widest">Reading</span>
+                                <span class="text-lg font-black text-slate-800">16/20</span>
+                            </div>
+                            <div class="w-full bg-white h-2 rounded-full overflow-hidden shadow-inner font-bold">
+                                <div class="bg-teacherAccent h-full rounded-full" style="width: 80%"></div>
+                            </div>
+                         </div>
+                         <!-- Score 4 -->
+                         <div class="p-6 bg-slate-50 border border-slate-100 rounded-[2rem] space-y-4">
+                            <div class="flex justify-between items-center">
+                                <span class="text-xs font-black text-slate-400 uppercase tracking-widest">Memory</span>
+                                <span class="text-lg font-black text-slate-800">19/20</span>
+                            </div>
+                            <div class="w-full bg-white h-2 rounded-full overflow-hidden shadow-inner font-bold">
+                                <div class="bg-teacherAccent h-full rounded-full" style="width: 95%"></div>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+
+                <!-- TREND CHART -->
+                <div class="bg-white rounded-[2.5rem] border border-slate-200 p-10 shadow-sm">
+                    <h3 class="text-2xl font-black text-slate-900 mb-10">Historical Growth Trend</h3>
+                    <div class="h-80">
+                        <canvas id="studentTrendChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <!-- RIGHT COLUMN: AI INSIGHTS & NOTES -->
+            <div class="space-y-10">
+                
+                <!-- AI PROPENSITY CARD -->
+                <div class="bg-white rounded-[2.5rem] border border-slate-200 p-8 shadow-sm">
+                    <div class="flex items-center gap-3 mb-8">
+                        <div class="w-10 h-10 bg-indigo-50 text-indigo-600 rounded-xl flex items-center justify-center font-bold">AI</div>
+                        <h3 class="text-xl font-black text-slate-900 leading-tight">ML Propensity Summary</h3>
+                    </div>
+                    <div class="bg-emerald-50 border border-emerald-100 p-6 rounded-2xl mb-8">
+                        <div class="flex justify-between items-center mb-3">
+                            <span class="text-[10px] font-black text-emerald-600 uppercase tracking-widest">Support Prediction</span>
+                            <span class="text-xs font-black text-emerald-700">89% Confidence</span>
+                        </div>
+                        <p class="text-lg font-black text-emerald-800 leading-none">Low Support Needed</p>
+                    </div>
+                    <div class="space-y-4">
+                        <p class="text-xs font-bold text-slate-400 uppercase tracking-widest">Influencing Patterns</p>
+                        <div class="flex items-center gap-3">
+                             <div class="w-2 h-2 rounded-full bg-teacherAccent"></div>
+                             <p class="text-sm font-semibold text-slate-700">Perfect retention during memory recalls.</p>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <div class="w-2 h-2 rounded-full bg-teacherAccent"></div>
+                            <p class="text-sm font-semibold text-slate-700">Consistent logic in visual pattern discovery.</p>
+                       </div>
+                    </div>
+                </div>
+
+                <!-- TEACHER NOTES -->
+                <div class="bg-white rounded-[2.5rem] border border-slate-200 p-8 shadow-sm h-full">
+                    <h3 class="text-xl font-black text-slate-900 mb-8 border-l-4 border-teacherAccent pl-4">Educator Observations</h3>
+                    <div class="space-y-6">
+                        <div class="group relative">
+                             <p class="text-xs text-slate-400 font-bold uppercase mb-2">Mar 28, 2026</p>
+                             <p class="text-sm text-slate-600 leading-relaxed bg-slate-50 p-4 rounded-xl">Alex showed great focus during the Reading session. I noticed he preferred the Audio assist feature, which improved his response speed significantly.</p>
+                        </div>
+                        <textarea placeholder="Add a new observation note..." class="w-full bg-slate-50 border-none rounded-2xl p-6 text-sm font-medium focus:ring-2 focus:ring-teacherAccent/20 outline-none transition-all h-32"></textarea>
+                        <button class="w-full py-4 bg-teacherPrimary text-white rounded-2xl font-black uppercase text-[10px] tracking-widest shadow-xl shadow-slate-200">Save Observation</button>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+             const ctx = document.getElementById('studentTrendChart').getContext('2d');
+             new Chart(ctx, {
+                 type: 'line',
+                 data: {
+                     labels: ['Jan', 'Feb', 'Mar', 'Apr (Proj)'],
+                     datasets: [{
+                         label: 'Performance Score',
+                         data: [62, 74, 86, 89],
+                         fill: true,
+                         backgroundColor: 'rgba(16, 185, 129, 0.1)',
+                         borderColor: '#10B981',
+                         tension: 0.4,
+                         pointRadius: 6,
+                         pointBackgroundColor: '#fff',
+                         pointBorderWidth: 4,
+                         pointBorderColor: '#10B981'
+                     }]
+                 },
+                 options: {
+                     responsive: true,
+                     maintainAspectRatio: false,
+                     plugins: { legend: { display: false } },
+                     scales: {
+                         x: { grid: { display: false } },
+                         y: { grid: { borderDash: [5, 5] }, suggestedMin: 0, suggestedMax: 100 }
+                     }
+                 }
+             });
+        });
+    </script>
+</body>
+</html>
